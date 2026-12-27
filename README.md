@@ -4,91 +4,91 @@
 
 # XPL-EX-NEXT
 
-Расширенный модуль конфиденциальности и согласованной подмены профиля устройства для Android и LSPosed.
+An advanced privacy and coherent device-profile spoofing module for Android and LSPosed.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Mobilelegends74/XPL-EX/app-on-push.yml?label=CI&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/actions/workflows/app-on-push.yml)
 [![Release](https://img.shields.io/github/v/release/Mobilelegends74/XPL-EX?label=release&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mobilelegends74/XPL-EX/total?label=downloads&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases)
 [![License](https://img.shields.io/github/license/Mobilelegends74/XPL-EX?label=license&style=flat-square)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#требования)
+[![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#requirements)
 [![LSPosed API](https://img.shields.io/badge/libxposed-API%20101-167C80?style=flat-square)](https://github.com/libxposed/api)
 
-**Русская версия** · [English version](README_EN.md)
+[Русская версия](README_RU.md) · **English version**
 
-[Скачать последнюю версию](https://github.com/Mobilelegends74/XPL-EX/releases/latest) · [Сообщить о проблеме](https://github.com/Mobilelegends74/XPL-EX/issues) · [История релизов](https://github.com/Mobilelegends74/XPL-EX/releases)
+[Download latest release](https://github.com/Mobilelegends74/XPL-EX/releases/latest) · [Report an issue](https://github.com/Mobilelegends74/XPL-EX/issues) · [Release history](https://github.com/Mobilelegends74/XPL-EX/releases)
 
 </div>
 
-## О проекте
+## About
 
-XPL-EX-NEXT позволяет управлять тем, какие сведения Android-приложения получают об устройстве. Модуль перехватывает выбранные Java API и возвращает значения из индивидуального профиля приложения: идентификаторы, характеристики устройства, параметры сети, SIM-карты и другие данные.
+XPL-EX-NEXT controls what information Android applications receive about a device. It hooks selected Java APIs and returns values from a per-application profile, including identifiers, device properties, network parameters, SIM data, and other information.
 
-Проект является развитием [XPL-EX от ObbedCode](https://github.com/0bbedCode/XPL-EX), который, в свою очередь, основан на оригинальном [XPrivacyLua от M66B](https://github.com/M66B/XPrivacyLua). Мы сохраняем открытый исходный код, авторство и лицензию исходных проектов.
+This project continues [XPL-EX by ObbedCode](https://github.com/0bbedCode/XPL-EX), which is based on the original [XPrivacyLua by M66B](https://github.com/M66B/XPrivacyLua). We preserve the open-source nature, attribution, and license of the upstream projects.
 
-XPL-EX-NEXT не содержит рекламы, аналитики или трекеров. Для работы хуков интернет не требуется; подключение к GitHub используется только для необязательной проверки обновлений.
+XPL-EX-NEXT contains no advertising, analytics, or trackers. Hooks work without an internet connection; GitHub access is used only for the optional release update check.
 
-## Возможности
+## Features
 
-- Раздельные профили подмены для каждого выбранного приложения.
-- Согласованная подмена модели, производителя, Build-параметров и версии Android.
-- Android ID, Advertising ID, GSF ID, IMEI/MEID, ICCID, IMSI, серийные и другие идентификаторы.
-- Параметры SIM и оператора: имя, MCC, MNC, numeric ID, номера и состояние сети.
-- CPU, GPU, память, экран, хранилище, камера, сенсоры и аппаратные возможности.
-- Wi-Fi, MAC/BSSID/SSID, IP-адреса, интерфейсы сети, VPN и сетевые свойства.
-- Фильтрация списка приложений, временных меток, файлов, shell-команд, properties, Binder и ContentResolver.
-- Автоматическое назначение необходимых хуков при сохранении связанных настроек.
-- Запрос добавления выбранных приложений в область действия LSPosed и снятие scope после отключения последнего хука.
-- Импорт и экспорт конфигурации, русская локализация и встроенная проверка новых релизов.
-- Modern Xposed API 101 при сохранённом bridge-протоколе совместимости `1.5.5`.
+- Separate spoofing profiles for each selected application.
+- Coherent model, manufacturer, Build property, and Android version spoofing.
+- Android ID, Advertising ID, GSF ID, IMEI/MEID, ICCID, IMSI, serials, and other identifiers.
+- SIM and carrier parameters: name, MCC, MNC, numeric ID, phone numbers, and network state.
+- CPU, GPU, memory, display, storage, camera, sensors, and hardware capabilities.
+- Wi-Fi, MAC/BSSID/SSID, IP addresses, network interfaces, VPN, and network properties.
+- Application-list, timestamp, file, shell, property, Binder, and ContentResolver filtering.
+- Automatic assignment of required hooks when related settings are saved.
+- Requests to add selected applications to LSPosed scope and removal after the last hook is disabled.
+- Configuration import/export, Russian localization, and a built-in release update check.
+- Modern Xposed API 101 with the compatibility bridge protocol kept at `1.5.5`.
 
-## Требования
+## Requirements
 
-- Android 8.1 или новее.
-- Root-доступ и установленный LSPosed с поддержкой Modern Xposed API.
-- Разрешение установки APK из выбранного браузера или файлового менеджера.
+- Android 8.1 or newer.
+- Root access and LSPosed with Modern Xposed API support.
+- Permission to install APK files from the selected browser or file manager.
 
-Проект ориентирован на актуальные версии Android. Совместимость конкретного хука зависит от прошивки, версии Android и реализации API в целевом приложении.
+The project targets current Android versions. Individual hook compatibility depends on the ROM, Android version, and the target application's API implementation.
 
-## Установка
+## Installation
 
-1. Установите и настройте [Magisk](https://github.com/topjohnwu/Magisk) и [LSPosed](https://github.com/LSPosed/LSPosed).
-2. Скачайте APK со страницы [последнего релиза](https://github.com/Mobilelegends74/XPL-EX/releases/latest).
-3. Установите APK, включите XPL-EX-NEXT в LSPosed и выберите нужные приложения в области действия модуля.
-4. Откройте XPL-EX-NEXT, выберите приложение и настройте только необходимые группы хуков.
-5. Перезапустите целевое приложение. После обновления самого модуля рекомендуется перезагрузить устройство.
+1. Install and configure [Magisk](https://github.com/topjohnwu/Magisk) and [LSPosed](https://github.com/LSPosed/LSPosed).
+2. Download the APK from the [latest release](https://github.com/Mobilelegends74/XPL-EX/releases/latest).
+3. Install the APK, enable XPL-EX-NEXT in LSPosed, and select the required target applications in its scope.
+4. Open XPL-EX-NEXT, select an application, and configure only the hook groups you need.
+5. Restart the target application. Rebooting the device is recommended after updating the module itself.
 
-Начиная с 1.6.7, назначение хуков запрашивает добавление приложения в область действия LSPosed. Подтвердите запрос, если он появится; System Framework оставьте включённым. При запрете запросов удерживайте XPL-EX в списке модулей LSPosed и выберите **Reset scope request setting**. Другие Android-профили настраиваются отдельно.
+Since 1.6.7, assigning hooks requests addition of the target app to LSPosed scope. Approve the request if prompted; keep System Framework enabled. If requests are blocked, long-press XPL-EX in the LSPosed module list and select **Reset scope request setting**. Other Android profiles must be configured separately.
 
-### Переход на единую подпись
+### Migration to the permanent signing certificate
 
-Релизы до `1.6.0` собирались GitHub Actions с временной подписью. Android не разрешает установить APK с новым сертификатом поверх такой версии.
+Releases before `1.6.0` were built by GitHub Actions with temporary certificates. Android cannot install an APK signed by a different certificate over an existing installation.
 
-При первом переходе с `1.5.12` или более ранней сборки:
+When migrating from `1.5.12` or an earlier build for the first time:
 
-1. Экспортируйте настройки XPL-EX.
-2. Удалите установленную старую сборку.
-3. Установите `1.6.0` или более новую версию и импортируйте настройки.
+1. Export your XPL-EX settings.
+2. Uninstall the old build.
+3. Install `1.6.0` or newer and import your settings.
 
-Начиная с `1.6.0`, все официальные релизы подписываются одним постоянным сертификатом и устанавливаются поверх предыдущей версии.
+Starting with `1.6.0`, every official release uses one permanent certificate and can be installed directly over the previous version.
 
-## Обновления
+## Updates
 
-При открытии XPL-EX-NEXT не чаще одного раза в 12 часов проверяет [последний релиз этого репозитория](https://github.com/Mobilelegends74/XPL-EX/releases/latest). Если опубликована более новая версия, приложение предложит скачать подписанный APK.
+When opened, XPL-EX-NEXT checks the [latest release in this repository](https://github.com/Mobilelegends74/XPL-EX/releases/latest) no more than once every 12 hours. If a newer version exists, the app offers the signed APK download.
 
-LSPosed показывает обновления из собственного официального каталога. Пакет `eu.faircode.xlua` в этом каталоге принадлежит оригинальному XPrivacyLua, поэтому обновления нашей ветки проверяются самим XPL-EX-NEXT.
+LSPosed displays updates from its official module repository. The `eu.faircode.xlua` entry there belongs to the original XPrivacyLua, so updates for this fork are checked by XPL-EX-NEXT itself.
 
-## Важные ограничения
+## Important limitations
 
-- Модуль изменяет ответы локальных API, но не делает устройство полностью анонимным.
-- Серверные проверки и нативный код могут получать данные другими способами.
-- Не включайте все хуки одновременно без необходимости: несовместимая комбинация может нарушить работу целевого приложения.
-- Создавайте резервную копию конфигурации перед крупным обновлением.
-- Используйте проект только на устройствах и в приложениях, которыми вы вправе управлять.
+- The module modifies local API responses but cannot make a device completely anonymous.
+- Server-side checks and native code can obtain information through other channels.
+- Do not enable every hook at once without a reason; incompatible combinations can break a target application.
+- Back up your configuration before major updates.
+- Use the project only on devices and applications you are authorized to control.
 
-## Скриншоты
+## Screenshots
 
 <details>
-<summary>Открыть галерею интерфейса</summary>
+<summary>Open the interface gallery</summary>
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/52bf2d05-05ae-42a7-aa41-be357c6e88b5" alt="XPL-EX screen 1" width="240">
@@ -103,28 +103,28 @@ LSPosed показывает обновления из собственного 
 
 </details>
 
-## Документация и обратная связь
+## Documentation and feedback
 
-- [Релизы и описания изменений](https://github.com/Mobilelegends74/XPL-EX/releases)
-- [Сообщения об ошибках и предложения](https://github.com/Mobilelegends74/XPL-EX/issues)
-- [FAQ исходного проекта](FAQ.md)
-- [Справка по API](APIHELP.md)
-- [Сборки GitHub Actions](https://github.com/Mobilelegends74/XPL-EX/actions)
+- [Releases and changelogs](https://github.com/Mobilelegends74/XPL-EX/releases)
+- [Bug reports and feature requests](https://github.com/Mobilelegends74/XPL-EX/issues)
+- [Upstream FAQ](FAQ.md)
+- [API reference](APIHELP.md)
+- [GitHub Actions builds](https://github.com/Mobilelegends74/XPL-EX/actions)
 
-При создании issue укажите версию XPL-EX-NEXT, версию Android и LSPosed, название проблемного API или хука и приложите обезличенный журнал воспроизведения.
+When opening an issue, include the XPL-EX-NEXT, Android, and LSPosed versions, the affected API or hook name, and a sanitized reproduction log.
 
-## Авторы и благодарности
+## Authors and acknowledgements
 
-- [M66B](https://github.com/M66B) — автор оригинального [XPrivacyLua](https://github.com/M66B/XPrivacyLua).
-- [ObbedCode / 0bbedCode](https://github.com/0bbedCode) — автор расширенного [XPL-EX](https://github.com/0bbedCode/XPL-EX), на котором основана эта ветка.
-- [VD-8](https://github.com/VD171/VD-Infos) — проект VD-Infos и связанные наработки.
-- [HUBERTH](https://t.me/HubertHub) — исследования методов обнаружения и помощь проекту.
-- [LSPosed](https://github.com/LSPosed/LSPosed) и [libxposed](https://github.com/libxposed) — инфраструктура Xposed API.
-- [Mobilelegends74](https://github.com/Mobilelegends74) — сопровождение XPL-EX-NEXT, исправления и выпуск актуальных сборок.
+- [M66B](https://github.com/M66B) — author of the original [XPrivacyLua](https://github.com/M66B/XPrivacyLua).
+- [ObbedCode / 0bbedCode](https://github.com/0bbedCode) — author of the extended [XPL-EX](https://github.com/0bbedCode/XPL-EX) on which this branch is based.
+- [VD-8](https://github.com/VD171/VD-Infos) — VD-Infos and related work.
+- [HUBERTH](https://t.me/HubertHub) — detection research and project assistance.
+- [LSPosed](https://github.com/LSPosed/LSPosed) and [libxposed](https://github.com/libxposed) — Xposed API infrastructure.
+- [Mobilelegends74](https://github.com/Mobilelegends74) — XPL-EX-NEXT maintenance, fixes, and current releases.
 
-## Поддержать разработку
+## Support development
 
-Если проект оказался полезен, вы можете поддержать его дальнейшую разработку. Перед отправкой обязательно проверьте выбранную сеть.
+If this project is useful to you, you can support its continued development. Always verify the selected network before sending funds.
 
 ### XPL-EX-NEXT / Mobilelegends74
 
@@ -140,7 +140,7 @@ LSPosed показывает обновления из собственного 
 TJREgqMhwGa2z47nJN4dRG5VEYM1P7sHx3
 ```
 
-### Исходный XPL-EX / ObbedCode
+### Upstream XPL-EX / ObbedCode
 
 **TRX (TRON)**
 
@@ -148,6 +148,6 @@ TJREgqMhwGa2z47nJN4dRG5VEYM1P7sHx3
 TRk5a1C4U5fTgMbZQBi7wRM1hjvguPnqBb
 ```
 
-## Лицензия
+## License
 
-Проект распространяется по лицензии [GNU General Public License v3.0](LICENSE). Производные работы должны сохранять условия лицензии и уведомления об авторстве исходных проектов.
+This project is distributed under the [GNU General Public License v3.0](LICENSE). Derivative works must preserve the license terms and upstream attribution notices.
