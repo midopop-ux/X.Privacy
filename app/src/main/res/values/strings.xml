@@ -877,6 +877,7 @@
     <string name="advanced_monet_summary">Use colors from your wallpaper on Android 12 and newer</string>
     <string name="advanced_primary_color">Primary color</string>
     <string name="advanced_primary_color_message">Choose a preset color or enter a HEX code</string>
+    <string name="action_generate_value">Generate value</string>
     <string name="advanced_interface">INTERFACE</string>
     <string name="advanced_gray_system_apps">Gray System Apps</string>
     <string name="advanced_gray_system_apps_summary">Show system apps with a neutral gray background</string>

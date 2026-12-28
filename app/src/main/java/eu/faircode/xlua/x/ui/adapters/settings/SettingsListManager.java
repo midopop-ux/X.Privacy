@@ -11,15 +11,18 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 
-import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import eu.faircode.xlua.DebugUtil;
 import eu.faircode.xlua.R;
@@ -46,11 +49,13 @@ import eu.faircode.xlua.x.xlua.LibUtil;
 import eu.faircode.xlua.x.xlua.settings.SettingHolder;
 import eu.faircode.xlua.x.xlua.settings.SettingsContainer;
 import eu.faircode.xlua.x.xlua.settings.random.RandomizerSessionContext;
+import eu.faircode.xlua.x.xlua.settings.random.interfaces.IRandomizer;
 import eu.faircode.xlua.x.xlua.settings.random.randomizers.RandomizersCache;
 
 public class SettingsListManager extends ListViewManager<SettingHolder, SettingsExItemBinding> {
 
     private static final String TAG = LibUtil.generateTag(SettingsListManager.class);
+    private Map<String, IRandomizer> randomizerCache;
 
     public SettingsListManager(Context context, LinearLayout containerView, IStateManager stateManager) {
         super(context, containerView, stateManager);
@@ -76,11 +81,62 @@ public class SettingsListManager extends ListViewManager<SettingHolder, Settings
             binding.tiSettingExSettingValue.setText(Str.getNonNullString(setting.getNewValue(), Str.EMPTY));
             setupTextInputEx(binding.tvSettingExNameNice, binding.tiSettingExSettingValue, setting);
             setupCheckbox(binding.cbSettingExEnabled, setting, binding);
+            setupGenerateButton(binding.ivBtSettingExRandomize, setting, binding);
         }
+    }
+
+    private boolean canRandomize(SettingHolder setting) {
+        if (setting == null || Str.isEmpty(setting.getName()))
+            return false;
+        String name = setting.getName();
+        if (RandomizersCache.SETTING_XP_DEFAULTS.equalsIgnoreCase(name)
+                || RandomizersCache.SETTING_NETWORK_ALLOW_LIST.equalsIgnoreCase(name)
+                || CoreUiUtils.SPECIAL_TIME_SETTINGS.contains(name)
+                || CoreUiUtils.SPECIAL_TIME_APP_SETTINGS.contains(name)) {
+            return false;
+        }
+        SettingSharedRegistry settingShared = stateRegistry.asSettingShared();
+        if (settingShared != null && settingShared.getRandomizer(name) != null)
+            return true;
+        if (randomizerCache == null)
+            randomizerCache = RandomizersCache.getCopy();
+        return randomizerCache.containsKey(name);
+    }
+
+    private void setupGenerateButton(ImageButton button, SettingHolder setting, SettingsExItemBinding binding) {
+        if (!canRandomize(setting)) {
+            button.setOnClickListener(null);
+            button.setVisibility(View.GONE);
+            return;
+        }
+        button.setVisibility(View.VISIBLE);
+        button.setOnClickListener(view -> {
+            RandomizerSessionContext ctx = RandomizerSessionContext.create().randomize(
+                    stateManager.getAsFragment(),
+                    Collections.singletonList(setting),
+                    view.getContext(),
+                    stateRegistry);
+            if (ctx.getRandomizedCount() > 0 && !binding.cbSettingExEnabled.isChecked())
+                binding.cbSettingExEnabled.setChecked(true);
+            Snackbar.make(view, view.getResources().getString(
+                    ctx.getRandomizedCount() == 0
+                            ? R.string.msg_error_randomizer_none
+                            : R.string.msg_result_randomized), Snackbar.LENGTH_SHORT).show();
+        });
     }
 
     //TODO: Make this shit cleaner I know you hate UI but still...!!!
     private void setupTextInputEx(TextView tvName, EditText textInput, SettingHolder setting) {
+        Object oldWatcher = textInput.getTag(R.id.tiSettingExSettingValue);
+        if (oldWatcher instanceof TextWatcher)
+            textInput.removeTextChangedListener((TextWatcher) oldWatcher);
+        textInput.setTag(R.id.tiSettingExSettingValue, null);
+        textInput.setOnClickListener(null);
+        textInput.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
+        textInput.setFocusable(true);
+        textInput.setFocusableInTouchMode(true);
+        textInput.setCursorVisible(true);
+        textInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         if(RandomizersCache.SETTING_XP_DEFAULTS.equalsIgnoreCase(setting.getName())) {
             setting.setBindings(tvName, textInput, null);
             setting.setNameLabelColor(context);
@@ -218,12 +274,14 @@ public class SettingsListManager extends ListViewManager<SettingHolder, Settings
             setting.setBindings(tvName, textInput, watcher);
             setting.setNameLabelColor(context);
 
+            textInput.setTag(R.id.tiSettingExSettingValue, watcher);
             textInput.addTextChangedListener(watcher);
             //Extra shit
             textInput.setOnFocusChangeListener((v, hasFocus) -> {
                 if (!hasFocus) {
                     InputMethodManager imm = (InputMethodManager) v.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    if (imm != null)
+                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
                 }
             });
         }
@@ -232,6 +290,7 @@ public class SettingsListManager extends ListViewManager<SettingHolder, Settings
 
     private void setupCheckbox(CheckBox checkbox, SettingHolder setting, SettingsExItemBinding binding) {
         SharedRegistry.ItemState state = stateRegistry.getItemState(SharedRegistry.STATE_TAG_SETTINGS, setting.getObjectId());
+        checkbox.setTag(R.id.cbSettingExEnabled, setting.getObjectId());
         checkbox.setChecked(state.isChecked);
 
         CompoundButton.OnCheckedChangeListener onCheckedChangeListener = new CompoundButton.OnCheckedChangeListener() {
@@ -259,9 +318,17 @@ public class SettingsListManager extends ListViewManager<SettingHolder, Settings
 
     @Override
     protected void cleanupItemView(SettingsExItemBinding binding) {
+        binding.ivBtSettingExRandomize.setOnClickListener(null);
         binding.tiSettingExSettingValue.setOnFocusChangeListener(null);
-        binding.tiSettingExSettingValue.addTextChangedListener(null);
+        binding.tiSettingExSettingValue.setOnClickListener(null);
+        Object oldWatcher = binding.tiSettingExSettingValue.getTag(R.id.tiSettingExSettingValue);
+        if (oldWatcher instanceof TextWatcher)
+            binding.tiSettingExSettingValue.removeTextChangedListener((TextWatcher) oldWatcher);
+        binding.tiSettingExSettingValue.setTag(R.id.tiSettingExSettingValue, null);
         binding.cbSettingExEnabled.setOnCheckedChangeListener(null);
-        stateRegistry.putGroupChangeListener(null, SharedRegistry.sharedSettingName(CoreUiUtils.getText(binding.tvSettingExNameNice)));
+        Object objectId = binding.cbSettingExEnabled.getTag(R.id.cbSettingExEnabled);
+        if (objectId instanceof String)
+            stateRegistry.putGroupChangeListener(null, (String) objectId);
+        binding.cbSettingExEnabled.setTag(R.id.cbSettingExEnabled, null);
     }
 }
