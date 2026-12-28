@@ -34,21 +34,19 @@ android {
 
     signingConfigs {
         release {
-            if (System.getenv('GITHUB_WORKSPACE') != null) {
-                storeFile file("${System.getenv('GITHUB_WORKSPACE')}/KEYSTORE.JKS")
-                storePassword System.getenv('KEYSTORE_PASSWORD')
-                keyAlias System.getenv('KEY_ALIAS')
-                keyPassword System.getenv('KEY_PASSWORD')
-            }
-        }
-
-        // Keys from release are being used anyway but whatever
-        debug {
-            if (System.getenv('GITHUB_WORKSPACE') != null) {
-                storeFile file("${System.getenv('GITHUB_WORKSPACE')}/KEYSTORE.JKS")
-                storePassword System.getenv('KEYSTORE_PASSWORD')
-                keyAlias System.getenv('KEY_ALIAS')
-                keyPassword System.getenv('KEY_PASSWORD')
+            def keystorePath = System.getenv("RELEASE_STORE_FILE")
+                    ?: (project.findProperty("RELEASE_STORE_FILE") ?: "release.keystore")
+            def keystoreFile = file(keystorePath)
+            if (keystoreFile.exists()) {
+                def resolvedStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+                        ?: (project.findProperty("RELEASE_STORE_PASSWORD") ?: System.getenv("KEYSTORE_PASSWORD") ?: "")
+                storeFile keystoreFile
+                storePassword resolvedStorePassword
+                keyAlias System.getenv("RELEASE_KEY_ALIAS") ?: (project.findProperty("RELEASE_KEY_ALIAS") ?: System.getenv("KEY_ALIAS") ?: "")
+                keyPassword System.getenv("RELEASE_KEY_PASSWORD") ?: (project.findProperty("RELEASE_KEY_PASSWORD") ?: System.getenv("KEY_PASSWORD") ?: resolvedStorePassword)
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
             }
         }
     }
@@ -73,7 +71,7 @@ android {
             // release must preserve the same hook behavior as the working debug APK.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            if (signingConfigs.release.storeFile) {
+            if (signingConfigs.release.storeFile?.exists() && signingConfigs.release.storePassword) {
                 signingConfig signingConfigs.release
             }
         }
@@ -83,9 +81,6 @@ android {
             shrinkResources false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            if (signingConfigs.release.storeFile) {
-                signingConfig signingConfigs.release
-            }
         }
     }
 
