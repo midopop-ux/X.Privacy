@@ -20,6 +20,8 @@
     <string name="title_help_persistent">Применение ограничений требует перезагрузки устройства</string>
     <string name="title_help_exception">Применение ограничения не удалось (нажмите значок, чтобы показать, почему)</string>
     <string name="menu_show">Показать</string>
+    <string name="menu_show_filters">Показать фильтры</string>
+    <string name="menu_hide_filters">Скрыть фильтры</string>
     <string name="menu_show_user">Показать пользовательские приложения</string>
     <string name="menu_show_icon">Показать приложения с ярлыками</string>
     <string name="menu_show_all">Показать все приложения</string>
@@ -82,6 +84,7 @@
     <string name="advanced_monet">Monet</string>
     <string name="advanced_monet_summary">Использовать цвета обоев на Android 12 и новее</string>
     <string name="advanced_primary_color">Основной цвет</string>
+    <string name="advanced_primary_color_message">Выберите готовый цвет или введите HEX-код</string>
     <string name="advanced_interface">ИНТЕРФЕЙС</string>
     <string name="advanced_gray_system_apps">Серый фон системных приложений</string>
     <string name="advanced_gray_system_apps_summary">Так системные приложения проще отличить от обычных</string>
