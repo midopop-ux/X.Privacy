@@ -155,7 +155,7 @@ jobs:
           BUILD_DATE=$(TZ=Africa/Cairo date +'%-d-%-m-%y')
           OUT_DIR="app/build/outputs/named-apk"
           mkdir -p "$OUT_DIR"
-          mapfile -t apks < <(find app/build/outputs/apk -type f -name '*.apk' | sort)
+          mapfile -t apks < <(find app/build/outputs/apk/release -type f -name '*.apk' | sort)
           if (( ${#apks[@]} == 0 )); then
             echo "No APK files were produced" >&2
             exit 1
