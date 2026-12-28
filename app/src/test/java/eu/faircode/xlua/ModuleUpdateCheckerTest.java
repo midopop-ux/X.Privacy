@@ -32,4 +32,9 @@ public class ModuleUpdateCheckerTest {
         assertNull(ModuleUpdateChecker.parseRelease(
                 "{\"tag_name\":\"unrelated-v1\",\"html_url\":\"https://github.com\"}"));
     }
+
+    @Test
+    public void checksForkReleaseEndpoint() {
+        assertTrue(ModuleUpdateChecker.LATEST_RELEASE_API.contains("midopop-ux/X.Privacy"));
+    }
 }
