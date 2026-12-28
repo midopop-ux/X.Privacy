@@ -7,7 +7,7 @@ import java.lang.reflect.Member;
  *
  * <p>This is an internal XPL-EX type, not the legacy Xposed API. It preserves the small
  * before/after parameter surface consumed by the Lua hooks while the actual interception is
- * performed by libxposed API 101 in {@link ModernXposedBridge}.</p>
+ * performed by libxposed API 102 in {@link ModernXposedBridge}.</p>
  */
 public abstract class ModernMethodHook {
     protected void beforeHookedMethod(MethodHookParam param) throws Throwable {

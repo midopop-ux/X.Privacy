@@ -8,9 +8,9 @@ import eu.faircode.xlua.ModuleIdentity;
 import eu.faircode.xlua.XLua;
 import io.github.libxposed.api.XposedModule;
 
-/** libxposed API 101 entry point instantiated once in every scoped process. */
+/** libxposed API 102 entry point instantiated once in every scoped process. */
 public final class ModernEntryPoint extends XposedModule {
-    private static final String TAG = "XPL-EX/API101";
+    private static final String TAG = "XPL-EX/API102";
 
     private XLua hookRuntime;
     private String processName = "unknown";
@@ -32,7 +32,7 @@ public final class ModernEntryPoint extends XposedModule {
 
     @Override
     public void onPackageReady(@NonNull PackageReadyParam param) {
-        // API 101 loads Settings Provider code into system_server. Its callback
+        // API 102 loads Settings Provider code into system_server. Its callback
         // is deliberately not the first package callback in that process.
         if (systemServer) {
             if (!"com.android.providers.settings".equals(param.getPackageName()))
