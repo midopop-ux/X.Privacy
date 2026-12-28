@@ -24,7 +24,7 @@ import java.util.concurrent.Executors;
 /** Checks the project's latest GitHub release and offers the newer module APK. */
 public final class ModuleUpdateChecker {
     static final String LATEST_RELEASE_API =
-            "https://api.github.com/repos/Mobilelegends74/XPL-EX/releases/latest";
+            "https://api.github.com/repos/midopop-ux/X.Privacy/releases/latest";
     private static final String TAG = "XPL-EX.Update";
     private static final String PREF_LAST_CHECK = "module_update_last_check";
     private static final long CHECK_INTERVAL_MS = 12L * 60L * 60L * 1000L;
