@@ -83,6 +83,7 @@ import eu.faircode.xlua.x.ui.adapters.hooks.elements.XHook;
 import eu.faircode.xlua.x.ui.core.UserClientAppContext;
 import eu.faircode.xlua.x.ui.dialogs.BackupDialog;
 import eu.faircode.xlua.x.ui.dialogs.CollectionsDialog;
+import eu.faircode.xlua.x.ui.dialogs.GlobalScopeDialog;
 import eu.faircode.xlua.x.ui.dialogs.TaskProgressDialog;
 import eu.faircode.xlua.x.ui.dialogs.utils.BackupDialogUtils;
 import eu.faircode.xlua.x.xlua.LibUtil;
@@ -265,6 +266,13 @@ public class ActivityMain extends ActivityBase {
             @Override
             public void onClick(DrawerItem item) {
                 menuSettings();
+            }
+        }));
+
+        drawerArray.add(new DrawerItem(this, R.string.menu_global_scope, new DrawerItem.IListener() {
+            @Override
+            public void onClick(DrawerItem item) {
+                GlobalScopeDialog.show(ActivityMain.this);
             }
         }));
 

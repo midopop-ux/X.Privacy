@@ -878,6 +878,16 @@
     <string name="advanced_primary_color">Primary color</string>
     <string name="advanced_primary_color_message">Choose a preset color or enter a HEX code</string>
     <string name="action_generate_value">Generate value</string>
+    <string name="menu_global_scope">Global Target Mode</string>
+    <string name="global_scope_mode_whitelist">Whitelist (exclude selected)</string>
+    <string name="global_scope_mode_blacklist">Blacklist (target selected only)</string>
+    <string name="global_scope_hint_whitelist">Global values apply to all scoped apps except the ones checked below. Per-app values always override global values.</string>
+    <string name="global_scope_hint_blacklist">Global values apply only to the apps checked below. Apps must also have hooks assigned or be in LSPosed scope.</string>
+    <string name="global_scope_selected_count">Selected: %1$d</string>
+    <string name="global_scope_search_hint">Search apps by name or package</string>
+    <string name="global_scope_clear">Clear</string>
+    <string name="global_scope_save">Save</string>
+    <string name="global_scope_saved">Global target mode saved. Restart target apps to apply.</string>
     <string name="advanced_interface">INTERFACE</string>
     <string name="advanced_gray_system_apps">Gray System Apps</string>
     <string name="advanced_gray_system_apps_summary">Show system apps with a neutral gray background</string>

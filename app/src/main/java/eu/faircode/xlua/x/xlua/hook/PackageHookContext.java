@@ -61,9 +61,16 @@ public class PackageHookContext {
         Map<String, String> local = GetSettingsExCommand.getAsMap(context, true, uid, packageName, GetSettingsExCommand.FLAG_ONE);
         Map<String, String> global = GetSettingsExCommand.getAsMap(context, true, uid, UserIdentity.GLOBAL_NAMESPACE, GetSettingsExCommand.FLAG_ONE); // PATCH G: query THIS profile's global store (uid resolves to the app's user server-side); DEFAULT_USER hard-wired user 0 for every profile
 
-        if(ListUtil.isValid(global)) {
+        boolean applyGlobal = GlobalScopeFilter.shouldApplyGlobal(
+                packageName,
+                global == null ? null : global.get(GlobalScopeFilter.SETTING_MODE),
+                global == null ? null : global.get(GlobalScopeFilter.SETTING_APPS));
+
+        if(applyGlobal && ListUtil.isValid(global)) {
             for(Map.Entry<String, String> entry : global.entrySet()) {
                 String name = entry.getKey();
+                if(GlobalScopeFilter.isControlSetting(name))
+                    continue;
                 String value = entry.getValue();
                 if(local.containsKey(name)) {
                     String otherValue = local.get(name);
