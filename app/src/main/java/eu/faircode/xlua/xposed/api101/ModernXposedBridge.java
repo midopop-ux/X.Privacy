@@ -13,10 +13,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import io.github.libxposed.api.XposedInterface;
 
 /**
- * The single compiled bridge from XPL-EX's hook engine to libxposed API 101.
+ * The single compiled bridge from XPL-EX's hook engine to libxposed API 102.
  */
 public final class ModernXposedBridge {
-    private static final String TAG = "XPL-EX/API101";
+    private static final String TAG = "XPL-EX/API102";
     private static final AtomicBoolean firstHookExecutionLogged = new AtomicBoolean();
     private static volatile XposedInterface framework;
 
@@ -108,7 +108,7 @@ public final class ModernXposedBridge {
     private static XposedInterface requireFramework() {
         XposedInterface value = framework;
         if (value == null)
-            throw new IllegalStateException("libxposed API 101 framework is not attached");
+            throw new IllegalStateException("libxposed API 102 framework is not attached");
         return value;
     }
 

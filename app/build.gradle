@@ -6,7 +6,7 @@ apply plugin: 'com.android.application'
 
 android {
     namespace "eu.faircode.xlua"
-    compileSdk 36
+    compileSdk 37
     buildToolsVersion "35.0.0"
 
     compileOptions {
@@ -18,7 +18,7 @@ android {
     }
     defaultConfig {
         applicationId "eu.faircode.xlua"
-        // libxposed API 101 targets Android 8.0+; this branch is validated for Android 14+.
+        // libxposed API 102 targets Android 8.0+; this branch is validated for Android 14+.
         minSdk 26
         // The legacy AppCompat screens do not yet consume system-bar insets.
         // Target 35+ enforces edge-to-edge and places action items below the
@@ -149,9 +149,9 @@ dependencies {
     annotationProcessor 'androidx.annotation:annotation:1.1.0'
     annotationProcessor "com.github.bumptech.glide:compiler:$glide_version"
 
-    // Supplied by LSPosed 2.1.1 at runtime; never package the API implementation in the APK.
-    compileOnly 'io.github.libxposed:api:101.0.1'
-    implementation 'io.github.libxposed:service:101.0.0'
+    // Supplied by the LSPosed API 102 runtime; never package the API implementation in the APK.
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    implementation 'io.github.libxposed:service:102.0.0'
     implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:4.3'
 
     implementation 'com.getkeepsafe.taptargetview:taptargetview:1.14.0'

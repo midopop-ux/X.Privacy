@@ -14,13 +14,13 @@ import static org.junit.Assert.assertTrue;
 
 public class ModernModuleMetadataTest {
     @Test
-    public void declaresOnlyModernApi101EntryPoint() throws Exception {
+    public void declaresOnlyModernApi102EntryPoint() throws Exception {
         assertEquals("eu.faircode.xlua.xposed.api101.ModernEntryPoint",
                 text("src/main/resources/META-INF/xposed/java_init.list"));
 
         String properties = text("src/main/resources/META-INF/xposed/module.prop");
-        assertTrue(properties.contains("minApiVersion=101"));
-        assertTrue(properties.contains("targetApiVersion=101"));
+        assertTrue(properties.contains("minApiVersion=102"));
+        assertTrue(properties.contains("targetApiVersion=102"));
         assertTrue(properties.contains("staticScope=false"));
         assertTrue(properties.contains("exceptionMode=protective"));
 

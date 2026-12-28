@@ -40,7 +40,15 @@ jobs:
           test -x "${sdkmanager_path}"
           echo "ANDROID_HOME=${sdk_root}" >> "${GITHUB_ENV}"
           echo "ANDROID_SDK_ROOT=${sdk_root}" >> "${GITHUB_ENV}"
-          "${sdkmanager_path}" "platforms;android-36" "build-tools;35.0.0"
+          sdk_list=$("${sdkmanager_path}" --list)
+          if grep -Fq "platforms;android-37.0" <<< "${sdk_list}"; then
+            "${sdkmanager_path}" "platforms;android-37.0" "build-tools;35.0.0"
+            if [[ -d "${sdk_root}/platforms/android-37.0" && ! -e "${sdk_root}/platforms/android-37" ]]; then
+              ln -s "${sdk_root}/platforms/android-37.0" "${sdk_root}/platforms/android-37"
+            fi
+          else
+            "${sdkmanager_path}" "platforms;android-37" "build-tools;35.0.0"
+          fi
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
@@ -126,7 +134,7 @@ jobs:
             echo "- Tests: passed"
             echo "- Version name: 1.6.7"
             echo "- Version code: 173"
-            echo "- libxposed API: 101"
+            echo "- libxposed API: 102"
             echo "- Bridge protocol: 1.5.5"
             echo "- R8 minification: disabled for Xposed/Lua hook compatibility"
             echo "- APK: ${RELEASE_APK}"

@@ -11,7 +11,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Mobilelegends74/XPL-EX/total?label=downloads&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases)
 [![License](https://img.shields.io/github/license/Mobilelegends74/XPL-EX?label=license&style=flat-square)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#требования)
-[![LSPosed API](https://img.shields.io/badge/libxposed-API%20101-167C80?style=flat-square)](https://github.com/libxposed/api)
+[![LSPosed API](https://img.shields.io/badge/libxposed-API%20102-167C80?style=flat-square)](https://github.com/libxposed/api)
 
 **Русская версия** · [English version](README.md)
 
@@ -39,7 +39,7 @@ XPL-EX-NEXT не содержит рекламы, аналитики или тр
 - Автоматическое назначение необходимых хуков при сохранении связанных настроек.
 - Запрос добавления выбранных приложений в область действия LSPosed и снятие scope после отключения последнего хука.
 - Импорт и экспорт конфигурации, русская локализация и встроенная проверка новых релизов.
-- Modern Xposed API 101 при сохранённом bridge-протоколе совместимости `1.5.5`.
+- Modern Xposed API 102 при сохранённом bridge-протоколе совместимости `1.5.5`.
 
 ## Требования
 

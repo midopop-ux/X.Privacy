@@ -11,7 +11,7 @@ An advanced privacy and coherent device-profile spoofing module for Android and 
 [![Downloads](https://img.shields.io/github/downloads/Mobilelegends74/XPL-EX/total?label=downloads&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases)
 [![License](https://img.shields.io/github/license/Mobilelegends74/XPL-EX?label=license&style=flat-square)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#requirements)
-[![LSPosed API](https://img.shields.io/badge/libxposed-API%20101-167C80?style=flat-square)](https://github.com/libxposed/api)
+[![LSPosed API](https://img.shields.io/badge/libxposed-API%20102-167C80?style=flat-square)](https://github.com/libxposed/api)
 
 [Русская версия](README_RU.md) · **English version**
 
@@ -39,7 +39,7 @@ XPL-EX-NEXT contains no advertising, analytics, or trackers. Hooks work without 
 - Automatic assignment of required hooks when related settings are saved.
 - Requests to add selected applications to LSPosed scope and removal after the last hook is disabled.
 - Configuration import/export, Russian localization, and a built-in release update check.
-- Modern Xposed API 101 with the compatibility bridge protocol kept at `1.5.5`.
+- Modern Xposed API 102 with the compatibility bridge protocol kept at `1.5.5`.
 
 ## Requirements
 
