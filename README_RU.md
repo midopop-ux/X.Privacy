@@ -6,16 +6,16 @@
 
 Расширенный модуль конфиденциальности и согласованной подмены профиля устройства для Android и LSPosed.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Mobilelegends74/XPL-EX/app-on-push.yml?label=CI&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/actions/workflows/app-on-push.yml)
-[![Release](https://img.shields.io/github/v/release/Mobilelegends74/XPL-EX?label=release&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mobilelegends74/XPL-EX/total?label=downloads&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases)
-[![License](https://img.shields.io/github/license/Mobilelegends74/XPL-EX?label=license&style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/midopop-ux/X.Privacy/android.yml?label=CI&style=flat-square)](https://github.com/midopop-ux/X.Privacy/actions/workflows/android.yml)
+[![Release](https://img.shields.io/github/v/release/midopop-ux/X.Privacy?label=release&style=flat-square)](https://github.com/midopop-ux/X.Privacy/releases)
+[![Downloads](https://img.shields.io/github/downloads/midopop-ux/X.Privacy/total?label=downloads&style=flat-square)](https://github.com/midopop-ux/X.Privacy/releases)
+[![License](https://img.shields.io/github/license/midopop-ux/X.Privacy?label=license&style=flat-square)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#требования)
 [![LSPosed API](https://img.shields.io/badge/libxposed-API%20102-167C80?style=flat-square)](https://github.com/libxposed/api)
 
 **Русская версия** · [English version](README.md)
 
-[Скачать последнюю версию](https://github.com/Mobilelegends74/XPL-EX/releases/latest) · [Сообщить о проблеме](https://github.com/Mobilelegends74/XPL-EX/issues) · [История релизов](https://github.com/Mobilelegends74/XPL-EX/releases)
+[Скачать последнюю версию](https://github.com/midopop-ux/X.Privacy/releases) · [Сообщить о проблеме](https://github.com/midopop-ux/X.Privacy/issues) · [История релизов](https://github.com/midopop-ux/X.Privacy/releases)
 
 </div>
 
@@ -52,7 +52,7 @@ XPL-EX-NEXT не содержит рекламы, аналитики или тр
 ## Установка
 
 1. Установите и настройте [Magisk](https://github.com/topjohnwu/Magisk) и [LSPosed](https://github.com/LSPosed/LSPosed).
-2. Скачайте APK со страницы [последнего релиза](https://github.com/Mobilelegends74/XPL-EX/releases/latest).
+2. Скачайте APK со страницы [последнего релиза](https://github.com/midopop-ux/X.Privacy/releases).
 3. Установите APK, включите XPL-EX-NEXT в LSPosed и выберите нужные приложения в области действия модуля.
 4. Откройте XPL-EX-NEXT, выберите приложение и настройте только необходимые группы хуков.
 5. Перезапустите целевое приложение. После обновления самого модуля рекомендуется перезагрузить устройство.
@@ -73,7 +73,7 @@ XPL-EX-NEXT не содержит рекламы, аналитики или тр
 
 ## Обновления
 
-При открытии XPL-EX-NEXT не чаще одного раза в 12 часов проверяет [последний релиз этого репозитория](https://github.com/Mobilelegends74/XPL-EX/releases/latest). Если опубликована более новая версия, приложение предложит скачать подписанный APK.
+При открытии XPL-EX-NEXT не чаще одного раза в 12 часов проверяет [последний релиз этого репозитория](https://github.com/midopop-ux/X.Privacy/releases). Если опубликована более новая версия, приложение предложит скачать подписанный APK.
 
 LSPosed показывает обновления из собственного официального каталога. Пакет `eu.faircode.xlua` в этом каталоге принадлежит оригинальному XPrivacyLua, поэтому обновления нашей ветки проверяются самим XPL-EX-NEXT.
 
@@ -105,11 +105,11 @@ LSPosed показывает обновления из собственного 
 
 ## Документация и обратная связь
 
-- [Релизы и описания изменений](https://github.com/Mobilelegends74/XPL-EX/releases)
-- [Сообщения об ошибках и предложения](https://github.com/Mobilelegends74/XPL-EX/issues)
+- [Релизы и описания изменений](https://github.com/midopop-ux/X.Privacy/releases)
+- [Сообщения об ошибках и предложения](https://github.com/midopop-ux/X.Privacy/issues)
 - [FAQ исходного проекта](FAQ.md)
 - [Справка по API](APIHELP.md)
-- [Сборки GitHub Actions](https://github.com/Mobilelegends74/XPL-EX/actions)
+- [Сборки GitHub Actions](https://github.com/midopop-ux/X.Privacy/actions)
 
 При создании issue укажите версию XPL-EX-NEXT, версию Android и LSPosed, название проблемного API или хука и приложите обезличенный журнал воспроизведения.
 

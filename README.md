@@ -6,16 +6,16 @@
 
 An advanced privacy and coherent device-profile spoofing module for Android and LSPosed.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Mobilelegends74/XPL-EX/app-on-push.yml?label=CI&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/actions/workflows/app-on-push.yml)
-[![Release](https://img.shields.io/github/v/release/Mobilelegends74/XPL-EX?label=release&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mobilelegends74/XPL-EX/total?label=downloads&style=flat-square)](https://github.com/Mobilelegends74/XPL-EX/releases)
-[![License](https://img.shields.io/github/license/Mobilelegends74/XPL-EX?label=license&style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/midopop-ux/X.Privacy/android.yml?label=CI&style=flat-square)](https://github.com/midopop-ux/X.Privacy/actions/workflows/android.yml)
+[![Release](https://img.shields.io/github/v/release/midopop-ux/X.Privacy?label=release&style=flat-square)](https://github.com/midopop-ux/X.Privacy/releases)
+[![Downloads](https://img.shields.io/github/downloads/midopop-ux/X.Privacy/total?label=downloads&style=flat-square)](https://github.com/midopop-ux/X.Privacy/releases)
+[![License](https://img.shields.io/github/license/midopop-ux/X.Privacy?label=license&style=flat-square)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.1%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#requirements)
 [![LSPosed API](https://img.shields.io/badge/libxposed-API%20102-167C80?style=flat-square)](https://github.com/libxposed/api)
 
 [Русская версия](README_RU.md) · **English version**
 
-[Download latest release](https://github.com/Mobilelegends74/XPL-EX/releases/latest) · [Report an issue](https://github.com/Mobilelegends74/XPL-EX/issues) · [Release history](https://github.com/Mobilelegends74/XPL-EX/releases)
+[Download latest release](https://github.com/midopop-ux/X.Privacy/releases) · [Report an issue](https://github.com/midopop-ux/X.Privacy/issues) · [Release history](https://github.com/midopop-ux/X.Privacy/releases)
 
 </div>
 
@@ -52,7 +52,7 @@ The project targets current Android versions. Individual hook compatibility depe
 ## Installation
 
 1. Install and configure [Magisk](https://github.com/topjohnwu/Magisk) and [LSPosed](https://github.com/LSPosed/LSPosed).
-2. Download the APK from the [latest release](https://github.com/Mobilelegends74/XPL-EX/releases/latest).
+2. Download the APK from the [latest release](https://github.com/midopop-ux/X.Privacy/releases).
 3. Install the APK, enable XPL-EX-NEXT in LSPosed, and select the required target applications in its scope.
 4. Open XPL-EX-NEXT, select an application, and configure only the hook groups you need.
 5. Restart the target application. Rebooting the device is recommended after updating the module itself.
@@ -73,7 +73,7 @@ Starting with `1.6.0`, every official release uses one permanent certificate and
 
 ## Updates
 
-When opened, XPL-EX-NEXT checks the [latest release in this repository](https://github.com/Mobilelegends74/XPL-EX/releases/latest) no more than once every 12 hours. If a newer version exists, the app offers the signed APK download.
+When opened, XPL-EX-NEXT checks the [latest release in this repository](https://github.com/midopop-ux/X.Privacy/releases) no more than once every 12 hours. If a newer version exists, the app offers the signed APK download.
 
 LSPosed displays updates from its official module repository. The `eu.faircode.xlua` entry there belongs to the original XPrivacyLua, so updates for this fork are checked by XPL-EX-NEXT itself.
 
@@ -105,11 +105,11 @@ LSPosed displays updates from its official module repository. The `eu.faircode.x
 
 ## Documentation and feedback
 
-- [Releases and changelogs](https://github.com/Mobilelegends74/XPL-EX/releases)
-- [Bug reports and feature requests](https://github.com/Mobilelegends74/XPL-EX/issues)
+- [Releases and changelogs](https://github.com/midopop-ux/X.Privacy/releases)
+- [Bug reports and feature requests](https://github.com/midopop-ux/X.Privacy/issues)
 - [Upstream FAQ](FAQ.md)
 - [API reference](APIHELP.md)
-- [GitHub Actions builds](https://github.com/Mobilelegends74/XPL-EX/actions)
+- [GitHub Actions builds](https://github.com/midopop-ux/X.Privacy/actions)
 
 When opening an issue, include the XPL-EX-NEXT, Android, and LSPosed versions, the affected API or hook name, and a sanitized reproduction log.
 
