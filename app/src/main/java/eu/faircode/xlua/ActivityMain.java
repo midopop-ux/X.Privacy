@@ -736,7 +736,7 @@ public class ActivityMain extends ActivityBase {
             panelToggle.setIcon(filterPanelExpanded
                     ? R.drawable.ic_expand_less_white_24dp
                     : R.drawable.ic_expand_more_white_24dp);
-            panelToggle.setTitle(filterPanelExpanded ? "Скрыть фильтры" : "Показать фильтры");
+            panelToggle.setTitle(filterPanelExpanded ? R.string.menu_hide_filters : R.string.menu_show_filters);
         }
         MenuItem menuSearch = menu.findItem(R.id.menu_search);
         final SearchView searchView = (SearchView) menuSearch.getActionView();
@@ -759,7 +759,7 @@ public class ActivityMain extends ActivityBase {
                 panelToggle.setIcon(expanded
                         ? R.drawable.ic_expand_less_white_24dp
                         : R.drawable.ic_expand_more_white_24dp);
-                panelToggle.setTitle(expanded ? "Скрыть фильтры" : "Показать фильтры");
+                panelToggle.setTitle(expanded ? R.string.menu_hide_filters : R.string.menu_show_filters);
             }
         }
     }

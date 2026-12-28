@@ -459,6 +459,8 @@
     <string name="menu_force_english" translatable="false">Force English</string>
 
     <string name="menu_show">Show</string>
+    <string name="menu_show_filters">Show filters</string>
+    <string name="menu_hide_filters">Hide filters</string>
     <string name="menu_show_user">Show user apps</string>
     <string name="menu_show_icon">Show apps with icon</string>
     <string name="menu_show_all">Show all apps</string>
@@ -701,8 +703,7 @@
     <string name="description_hook_group_get_clipboard" translatable="false">
     Protects clipboard data by controlling read access. This hook prevents applications from monitoring or reading text and data that youve copied to the clipboard.
 </string>
-    Hardware Groups:
-    ```xml
+    <!-- Hardware Groups -->
     <string name="description_hook_group_hardware_spoof_cpu_ex" translatable="false">
     Extended CPU information spoofing. This hook modifies reported CPU characteristics, core counts, and hardware capabilities to prevent device fingerprinting through processor identification.
 </string>
@@ -875,6 +876,7 @@
     <string name="advanced_monet">Monet</string>
     <string name="advanced_monet_summary">Use colors from your wallpaper on Android 12 and newer</string>
     <string name="advanced_primary_color">Primary color</string>
+    <string name="advanced_primary_color_message">Choose a preset color or enter a HEX code</string>
     <string name="advanced_interface">INTERFACE</string>
     <string name="advanced_gray_system_apps">Gray System Apps</string>
     <string name="advanced_gray_system_apps_summary">Show system apps with a neutral gray background</string>

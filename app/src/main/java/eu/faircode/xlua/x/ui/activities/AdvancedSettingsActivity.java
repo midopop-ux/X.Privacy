@@ -161,8 +161,8 @@ public class AdvancedSettingsActivity extends ActivityBase {
         }
         box.addView(row);
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Основной цвет")
-                .setMessage("Выберите готовый цвет или введите HEX-код")
+                .setTitle(R.string.advanced_primary_color)
+                .setMessage(R.string.advanced_primary_color_message)
                 .setView(box)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
